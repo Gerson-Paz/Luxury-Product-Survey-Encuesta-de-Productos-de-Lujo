@@ -1,0 +1,376 @@
+/* Agregue variables para cambiar los colores mas facilmente */
+:root {
+    color-scheme: light;
+
+    --fondo: #f0f2f5;
+    --tarjeta: #ffffff;
+    --texto: #202b25;
+    --secundario: #616b65;
+    --encabezado: #18352b;
+    --dorado: #d4b67d;
+    --campo: #f7f8fa;
+    --borde: #d5dbd7;
+    --boton: #18352b;
+    --texto-boton: #ffffff;
+    --hover: #2d5948;
+    --sombra: rgba(0, 0, 0, 0.10);
+    --error: #b83232;
+    --exito: #267544;
+}
+
+/* Aqui cambian todos los colores al activar el modo oscuro */
+body.dark-mode {
+    color-scheme: dark;
+
+    --fondo: #111513;
+    --tarjeta: #1e2521;
+    --texto: #f0f2f1;
+    --secundario: #b3beb7;
+    --encabezado: #172b22;
+    --dorado: #d4b67d;
+    --campo: #29332d;
+    --borde: #46534b;
+    --boton: #d4b67d;
+    --texto-boton: #17221b;
+    --hover: #e8cc96;
+    --sombra: rgba(0, 0, 0, 0.30);
+    --error: #ff9292;
+    --exito: #91dda7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+[hidden] {
+    display: none;
+}
+
+/* Cambie el encabezado para darle un estilo mas elegante */
+header {
+    width: 100%;
+    background-color: var(--encabezado);
+    color: #ffffff;
+    padding: 20px 30px 65px;
+}
+
+nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.marca {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--dorado);
+}
+
+#themeBtn {
+    background-color: transparent;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+    padding: 10px 16px;
+    border-radius: 7px;
+}
+
+#themeBtn:hover {
+    background-color: var(--dorado);
+    color: #18352b;
+}
+
+.presentacion {
+    text-align: center;
+    padding: 25px 10px 10px;
+}
+
+.subtitulo {
+    color: var(--dorado);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    color: #ffffff;
+    margin: 15px 0;
+}
+
+.presentacion p {
+    font-size: 15px;
+    color: #d4ded7;
+    line-height: 1.6;
+}
+
+/* Ajuste el tamaño del formulario y agregue una sombra */
+.survey-container {
+    width: 90%;
+    max-width: 900px;
+    margin: -35px auto 30px;
+    padding: 35px;
+    position: relative;
+    background-color: var(--tarjeta);
+    color: var(--texto);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px var(--sombra);
+    transition: background-color 0.3s;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    color: var(--texto);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    color: var(--secundario);
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Organice los campos en dos columnas para aprovechar el espacio */
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+}
+
+.campo {
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: var(--texto);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: var(--texto);
+    background-color: var(--campo);
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Corregi el color de los textos para que se lean en ambos modos */
+input::placeholder,
+textarea::placeholder {
+    color: var(--secundario);
+    opacity: 1;
+}
+
+select option {
+    background-color: var(--campo);
+    color: var(--texto);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--dorado);
+    outline-offset: 1px;
+    border-color: var(--dorado);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.botones {
+    display: flex;
+    gap: 12px;
+}
+
+/* Agregue una pequeña transicion a los botones */
+button {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 13px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 3px;
+}
+
+#submitBtn {
+    flex: 1;
+    border: 1px solid transparent;
+    background-color: var(--boton);
+    color: var(--texto-boton);
+}
+
+#submitBtn:hover {
+    background-color: var(--hover);
+}
+
+#clearBtn {
+    flex: 1;
+    border: 1px solid var(--borde);
+    background-color: var(--campo);
+    color: var(--texto);
+}
+
+#clearBtn:hover {
+    border-color: var(--dorado);
+}
+
+/* Agregue mensajes para saber si se guardaron bien los datos */
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+#message:empty {
+    display: none;
+}
+
+.success {
+    color: var(--exito);
+}
+
+.error {
+    color: var(--error);
+}
+
+/* Cambie la forma en la que se muestran los datos guardados */
+#userInfo {
+    background-color: var(--campo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--dorado);
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 30px;
+    overflow-wrap: anywhere;
+}
+
+#userInfo h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 20px;
+}
+
+#userInfo p {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--secundario);
+}
+
+#userInfo span {
+    color: var(--texto);
+    font-weight: bold;
+}
+
+#userFeedback {
+    white-space: pre-wrap;
+}
+
+#deleteBtn {
+    margin-top: 10px;
+    background-color: transparent;
+    color: var(--error);
+    border: 1px solid var(--error);
+}
+
+#deleteBtn:hover {
+    background-color: var(--error);
+    color: var(--tarjeta);
+}
+
+footer {
+    color: var(--secundario);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 10px 20px 30px;
+}
+
+/* Ajuste el diseño para que tambien se vea bien en celulares */
+@media (max-width: 640px) {
+
+    header {
+        padding: 20px 15px 60px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .survey-container {
+        width: 94%;
+        padding: 20px;
+        margin: -30px auto 25px;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .datos {
+        grid-template-columns: 1fr;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+
+    #userInfo {
+        padding: 18px;
+    }
+}

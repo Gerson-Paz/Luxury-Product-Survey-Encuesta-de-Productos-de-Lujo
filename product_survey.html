@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Brand | Encuesta</title>
+    <link rel="stylesheet" href="product_survey.css">
+</head>
+<body>
+
+    <!-- Aqui reorganice el encabezado y agregue el cambio de tema -->
+    <header>
+        <nav>
+            <span class="marca">LUXURY BRAND</span>
+            <button type="button" id="themeBtn">🌙 Modo oscuro</button>
+        </nav>
+
+        <div class="presentacion">
+            <span class="subtitulo">LUXURY COLLECTION</span>
+            <h1>Tu opinión importa</h1>
+            <p>Ayúdanos a mejorar la calidad de nuestros productos.</p>
+        </div>
+    </header>
+
+    <!-- Separe el contenido principal para tener todo mas ordenado -->
+    <main class="survey-container">
+
+        <section>
+            <h2>Encuesta de satisfacción</h2>
+
+            <p class="descripcion">
+                Completa tus datos y comparte tu experiencia.
+            </p>
+
+            <form id="surveyForm">
+
+                <div class="campos">
+
+                    <div class="campo">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name"
+                               placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="age">Edad</label>
+                        <input type="number" id="age"
+                               placeholder="Tu edad"
+                               min="1" max="120" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email"
+                               placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="job">Profesión u ocupación</label>
+                        <input type="text" id="job"
+                               placeholder="Tu Profesión u ocupación" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="designation">Cargo o puesto de trabajo</label>
+                        <input type="text" id="designation"
+                               placeholder="Cargo o puesto de trabajo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="productType">Tipo de producto</label>
+                        <select id="productType" required>
+                            <option value="">Selecciona un producto</option>
+                            <option value="Perfume">Perfume</option>
+                            <option value="Crema">Crema</option>
+                            <option value="Aceites">Aceites</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="campo">
+                    <label for="feedbackText">Tu experiencia</label>
+
+                    <textarea id="feedbackText" rows="4"
+                              placeholder="Cuéntanos tu opinión sobre el producto..."
+                              minlength="10" required></textarea>
+                </div>
+
+                <!-- Agregue un boton para limpiar los campos -->
+                <div class="botones">
+
+                    <button type="submit" id="submitBtn">
+                        Guardar encuesta
+                    </button>
+
+                    <button type="reset" id="clearBtn">
+                        Limpiar campos
+                    </button>
+
+                </div>
+
+                <p id="message" role="status"></p>
+
+            </form>
+        </section>
+
+        <!-- Aqui aparecen los datos de la ultima encuesta -->
+        <section id="userInfo" hidden>
+
+            <h2>Última encuesta registrada</h2>
+
+            <div class="datos">
+                <p>Nombre: <span id="userName"></span></p>
+                <p>Edad: <span id="userAge"></span></p>
+                <p>Correo: <span id="userEmail"></span></p>
+                <p>Ocupación: <span id="userJob"></span></p>
+                <p>Cargo: <span id="userDesignation"></span></p>
+                <p>Producto: <span id="userProductChoice"></span></p>
+            </div>
+
+            <p>Opinión: <span id="userFeedback"></span></p>
+
+            <button type="button" id="deleteBtn">
+                Eliminar encuesta
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Agregue un pie de pagina -->
+    <footer>
+        <p>Luxury Brand | Encuesta de productos</p>
+        <p>Gracias por compartir tu experiencia.</p>
+    </footer>
+
+    <script src="product_survey.js"></script>
+
+</body>
+</html>
